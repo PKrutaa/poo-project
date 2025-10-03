@@ -40,13 +40,13 @@ find_package(Threads REQUIRED)
 
 # Arquivos fonte
 set(SOURCES
-    src/AudioListener.cpp
-    src/SpeechToText.cpp
-    src/Translator.cpp
-    src/TextToSpeech.cpp
-    src/TradutorVoz.cpp
-    src/HttpClient.cpp
-    src/Exceptions.cpp
+    ../src/AudioListener.cpp
+    ../src/SpeechToText.cpp
+    ../src/Translator.cpp
+    ../src/TextToSpeech.cpp
+    ../src/TradutorVoz.cpp
+    ../src/HttpClient.cpp
+    ../src/Exceptions.cpp
 )
 
 # Arquivos header
@@ -79,9 +79,7 @@ target_include_directories(tradutor_lib PRIVATE
 # Flags específicas do PortAudio
 target_compile_options(tradutor_lib PRIVATE ${PORTAUDIO_CFLAGS_OTHER})
 
-# Executável principal - Interface CLI
-add_executable(tradutor_cli src/main_cli.cpp)
-target_link_libraries(tradutor_cli tradutor_lib)
+## Executável principal é criado no CMake raiz
 
 # Executável para testes (quando implementar)
 option(BUILD_TESTS "Build test executable" OFF)

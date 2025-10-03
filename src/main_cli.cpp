@@ -180,6 +180,8 @@ void menuConfiguracoes(TradutorVoz& tradutor) {
     std::cout << "• Velocidade da fala: " << config.velocidadeFala << std::endl;
     std::cout << "• Volume: " << config.volumeAudio << std::endl;
     std::cout << "• Confiabilidade mínima STT: " << config.confiabilidadeMinima << std::endl;
+    std::cout << "• Duração do batch (s): " << config.duracaoBatch << std::endl;
+    std::cout << "• Modo verboso: " << (config.modoVerboso ? "sim" : "não") << std::endl;
     
     std::cout << "\nAlterar configurações? (s/n): ";
     char resposta;
@@ -194,6 +196,14 @@ void menuConfiguracoes(TradutorVoz& tradutor) {
         
         std::cout << "Nova confiabilidade mínima (0.0-1.0): ";
         std::cin >> config.confiabilidadeMinima;
+
+        std::cout << "Nova duração do batch em segundos (0.2-5.0): ";
+        std::cin >> config.duracaoBatch;
+
+        std::cout << "Ativar modo verboso? (s/n): ";
+        char verboso;
+        std::cin >> verboso;
+        config.modoVerboso = (verboso == 's' || verboso == 'S');
         
         if (tradutor.atualizarConfiguracoes(config)) {
             std::cout << "Configurações atualizadas com sucesso!\n";

@@ -1,5 +1,71 @@
 #include "../design/TradutorVoz.h"
 
+TradutorVoz::TradutorVoz()
+    : _audioListener(new AudioListener()),
+      _speechToText(nullptr),
+      _translator(nullptr),
+      _textToSpeech(nullptr),
+      _sistemaInicializado(false),
+      _traducaoAtiva(false) {}
+
+TradutorVoz::TradutorVoz(const ConfiguracaoSistema& config)
+    : _audioListener(new AudioListener()),
+      _speechToText(nullptr),
+      _translator(nullptr),
+      _textToSpeech(nullptr),
+      _configuracao(config),
+      _sistemaInicializado(false),
+      _traducaoAtiva(false) {}
+
+TradutorVoz::~TradutorVoz() {
+    try { pararTraducaoTempoReal(); } catch (...) {}
+}
+
+bool TradutorVoz::inicializar() {
+    _sistemaInicializado = true;
+    return true;
+}
+
+void TradutorVoz::iniciarTraducaoTempoReal() {
+    if (!_sistemaInicializado) return;
+    _traducaoAtiva = true;
+}
+
+void TradutorVoz::pararTraducaoTempoReal() {
+    _traducaoAtiva = false;
+}
+
+void TradutorVoz::configurarIdiomas(const std::string& origem, const std::string& destino) {
+    _configuracao.idiomaOrigem = origem;
+    _configuracao.idiomaDestino = destino;
+}
+
+void TradutorVoz::inverterIdiomas() {
+    std::swap(_configuracao.idiomaOrigem, _configuracao.idiomaDestino);
+}
+
+std::vector<EntradaHistorico> TradutorVoz::obterHistorico() const {
+    return _historico;
+}
+
+void TradutorVoz::limparHistorico() {
+    std::lock_guard<std::mutex> lk(_mutexHistorico);
+    _historico.clear();
+}
+
+bool TradutorVoz::estaPronto() const { return _sistemaInicializado.load(); }
+bool TradutorVoz::estaRodando() const { return _traducaoAtiva.load(); }
+
+std::string TradutorVoz::obterStatusSistema() const {
+    return std::string("Inicializado: ") + (estaPronto() ? "sim" : "não") +
+           ", Rodando: " + (estaRodando() ? "sim" : "não") +
+           ", Idiomas: " + _configuracao.idiomaOrigem + "→" + _configuracao.idiomaDestino;
+}
+
+bool TradutorVoz::testarConectividade() const {
+    return true;
+}
+
 ConfiguracaoSistema TradutorVoz::obterConfiguracoes() const {
     return _configuracao;
 }

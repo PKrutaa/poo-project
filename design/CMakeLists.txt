@@ -51,13 +51,13 @@ set(SOURCES
 
 # Arquivos header
 set(HEADERS
-    design/AudioListener.h
-    design/SpeechToText.h
-    design/Translator.h
-    design/TextToSpeech.h
-    design/TradutorVoz.h
-    design/HttpClient.h
-    design/Exceptions.h
+    AudioListener.h
+    SpeechToText.h
+    Translator.h
+    TextToSpeech.h
+    TradutorVoz.h
+    HttpClient.h
+    Exceptions.h
 )
 
 # Criar biblioteca estática
@@ -65,16 +65,22 @@ add_library(tradutor_lib STATIC ${SOURCES} ${HEADERS})
 
 # Linkear bibliotecas
 target_link_libraries(tradutor_lib 
-    ${PORTAUDIO_LIBRARIES}
-    CURL::libcurl
-    nlohmann_json::nlohmann_json
-    Threads::Threads
+    PUBLIC
+        ${PORTAUDIO_LIBRARIES}
+        CURL::libcurl
+        nlohmann_json::nlohmann_json
+        Threads::Threads
 )
 
 # Incluir diretórios das bibliotecas
-target_include_directories(tradutor_lib PRIVATE
+target_include_directories(tradutor_lib PUBLIC
     ${PORTAUDIO_INCLUDE_DIRS}
 )
+
+# Bibliotecas: diretórios de link do PortAudio via pkg-config
+if (PORTAUDIO_LIBRARY_DIRS)
+    target_link_directories(tradutor_lib PUBLIC ${PORTAUDIO_LIBRARY_DIRS})
+endif()
 
 # Flags específicas do PortAudio
 target_compile_options(tradutor_lib PRIVATE ${PORTAUDIO_CFLAGS_OTHER})
@@ -106,7 +112,9 @@ if(BUILD_TESTS)
 endif()
 
 # Configurações de instalação
-install(TARGETS tradutor_cli
+install(TARGETS tradutor_lib
+    ARCHIVE DESTINATION lib
+    LIBRARY DESTINATION lib
     RUNTIME DESTINATION bin
 )
 
@@ -135,9 +143,9 @@ endif()
 if(WIN32)
     target_compile_definitions(tradutor_lib PRIVATE WIN32_LEAN_AND_MEAN)
 elseif(APPLE)
-    target_link_libraries(tradutor_lib "-framework CoreAudio" "-framework AudioUnit")
+    target_link_libraries(tradutor_lib PUBLIC "-framework CoreAudio" "-framework AudioUnit")
 elseif(UNIX)
-    target_link_libraries(tradutor_lib asound)
+    target_link_libraries(tradutor_lib PUBLIC asound)
 endif()
 
 # Mensagens de informação

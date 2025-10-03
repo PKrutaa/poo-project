@@ -23,6 +23,8 @@ struct ConfiguracaoSistema {
     bool salvarHistorico = true;               ///< Se deve salvar histórico
     int maxHistorico = 50;                     ///< Máximo de entradas no histórico
     bool modoVerboso = false;                  ///< Exibir logs detalhados
+    float velocidadeFala = 1.0f;              ///< Velocidade da fala (0.5 a 2.0)
+    float volumeAudio = 1.0f;                 ///< Volume (0.0 a 1.0)
 };
 
 /**
@@ -207,4 +209,28 @@ public:
      * @return Duração em segundos
      */
     float getDuracaoBatch() const;
+
+    /**
+     * @brief Define a velocidade da fala (0.5 a 2.0)
+     * @param velocidade Velocidade desejada
+     */
+    void setVelocidadeFala(float velocidade);
+
+    /**
+     * @brief Obtém a velocidade da fala atual
+     * @return Velocidade (0.5 a 2.0)
+     */
+    float getVelocidadeFala() const;
+
+    /**
+     * @brief Define o volume do áudio (0.0 a 1.0)
+     * @param volume Volume desejado
+     */
+    void setVolumeAudio(float volume);
+
+    /**
+     * @brief Obtém o volume do áudio atual
+     * @return Volume (0.0 a 1.0)
+     */
+    float getVolumeAudio() const;
 };

@@ -27,3 +27,4 @@ APIException::APIException(const std::string& mensagem, int codigoHTTP, int codi
 int APIException::obterCodigoHTTP() const noexcept { return _codigoHTTP; }
 
 
+

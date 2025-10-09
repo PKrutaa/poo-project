@@ -47,6 +47,7 @@ set(SOURCES
     ../src/TradutorVoz.cpp
     ../src/HttpClient.cpp
     ../src/Exceptions.cpp
+    ../src/WavEncoder.cpp
 )
 
 # Arquivos header

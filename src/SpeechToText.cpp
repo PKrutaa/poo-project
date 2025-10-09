@@ -27,3 +27,4 @@ std::string SpeechToText::formatarAudioParaAPI(const std::vector<float>& audio) 
 std::string SpeechToText::extrairTextoResposta(const std::string& respostaJSON) { return std::string(); }
 
 
+

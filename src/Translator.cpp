@@ -38,3 +38,4 @@ std::string Translator::gerarChaveCache(const std::string& texto) const { return
 void Translator::limparCache() { if ((int)_cache.size() > _maxCacheSize) _cache.clear(); }
 
 
+

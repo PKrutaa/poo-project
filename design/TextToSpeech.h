@@ -22,12 +22,13 @@ enum class TipoVoz {
  */
 class TextToSpeech {
 private:
-    std::string _apiKey;                        ///< Chave da API de TTS
-    TipoVoz _tipoVoz;                          ///< Tipo de voz selecionado
-    float _velocidade;                          ///< Velocidade da fala (0.5 a 2.0)
-    std::string _idioma;                        ///< Idioma para síntese
-    std::unique_ptr<class HttpClient> _httpClient; ///< Cliente HTTP para APIs
-    void* _dispositivoSaida;                   ///< Dispositivo de saída de áudio direto
+    std::string _apiKey;
+    TipoVoz _tipoVoz;
+    float _velocidade;
+    std::string _idioma;
+    std::unique_ptr<class HttpClient> _httpClient;
+    void* _dispositivoSaida;
+    int _audioDeviceId;                        // ID do dispositivo de saída (macOS say -a). -1 usa padrão
     
     /**
      * @brief Realiza chamada para API de Text-to-Speech
@@ -121,6 +122,9 @@ public:
      * @param idioma Código do idioma (ex: "pt-BR", "en-US")
      */
     void setIdioma(const std::string& idioma);
+
+    // Define o dispositivo de saída de áudio pelo ID (macOS say -a). -1 usa padrão
+    void setAudioDeviceId(int deviceId);
     
     /**
      * @brief Obtém o tipo de voz atual

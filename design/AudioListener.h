@@ -19,14 +19,16 @@ private:
     int _taxaAmostragem;                        ///< Taxa de amostragem em Hz
     int _canais;                                ///< Número de canais de áudio
     int _tamanhoBuffer;                         ///< Tamanho do buffer em samples
+    std::string _nomeDispositivo;               ///< Nome do dispositivo desejado (ex: "BlackHole")
+    int _indiceDispositivo;                     ///< Índice do dispositivo (-1 = buscar por nome)
     
     std::function<void(const std::vector<float>&)> _callback; ///< Callback para novos dados
 
     /**
-     * @brief Configura o dispositivo de áudio padrão
-     * @return true se configuração foi bem-sucedida
+     * @brief Configura o dispositivo de áudio
+     * @return Índice do device encontrado, ou -1 se falhou
      */
-    bool configurarDispositivo();
+    int configurarDispositivo();
     
     /**
      * @brief Callback interno chamado quando dados de áudio chegam
@@ -56,9 +58,11 @@ public:
     virtual ~AudioListener();
     
     /**
-     * @brief Inicia a captura de áudio do microfone
+     * @brief Inicia a captura de áudio do dispositivo configurado (loopback do sistema)
+     * Por padrão, busca por "BlackHole" para capturar áudio do sistema.
+     * Use setDispositivoPorNome() ou setDispositivoPorIndice() para especificar outro device.
      * @return true se iniciou com sucesso, false caso contrário
-     * @throws AudioException se houver erro na inicialização
+     * @throws AudioException se houver erro na inicialização ou device não encontrado
      */
     bool iniciarCaptura();
     
@@ -96,4 +100,31 @@ public:
      * @return Número de canais
      */
     int getCanais() const;
+    
+    /**
+     * @brief Define o dispositivo de captura por nome (ex: "BlackHole")
+     * Deve ser chamado ANTES de iniciarCaptura()
+     * @param nome Nome ou substring do dispositivo (busca case-sensitive)
+     */
+    void setDispositivoPorNome(const std::string& nome);
+    
+    /**
+     * @brief Define o dispositivo de captura por índice
+     * Deve ser chamado ANTES de iniciarCaptura()
+     * @param indice Índice do dispositivo
+     */
+    void setDispositivoPorIndice(int indice);
+    
+    /**
+     * @brief Obtém informações sobre devices de entrada disponíveis
+     * @return String formatada com lista de devices
+     */
+    static std::string listarDispositivos();
+    
+    /**
+     * @brief Verifica se um dispositivo com o nome especificado existe
+     * @param nome Nome ou substring do dispositivo
+     * @return true se encontrado, false caso contrário
+     */
+    static bool dispositivoExiste(const std::string& nome);
 };
